@@ -37,5 +37,7 @@ export function normalizePhone(countryIso: string, input: string): NormalizedPho
   if (!isSupportedCountry(countryIso)) return null;
   const parsed = parsePhoneNumberFromString(input, countryIso);
   if (!parsed || !parsed.isValid()) return null;
+  // WhatsApp runs on mobile numbers; Indian mobiles are 10 digits starting 6 to 9.
+  if (parsed.country === "IN" && !/^[6-9]\d{9}$/.test(parsed.nationalNumber)) return null;
   return { e164: parsed.number, countryCode: `+${parsed.countryCallingCode}` };
 }

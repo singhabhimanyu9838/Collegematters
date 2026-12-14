@@ -45,3 +45,12 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Architecture
+
+- Public page content comes from `website_settings` and `website_content` through `getSiteContent`; sections render from it and never hard-code editable text. Why: admins edit content without code changes.
+- `SitePage` is the single public page component, reused by `/`, `/guest` and the admin preview. Why: the preview must match what gets published.
+- Guest applications are written only by the `submitGuestApplication` server function with the admin client; there is no anon insert policy. Why: server-side validation, duplicate check and bot trap can't be bypassed.
+- Admin reads and writes go through the browser client under RLS with `has_role(..., 'admin')`; admin role is granted by a signup trigger from `admin_emails`. Why: the database, not the UI, enforces access.
+- The YouTube player iframe is created in an effect, not JSX. Why: the lint rule requires a sandbox that breaks YouTube's player.
+- Uploaded logos live in the private `site-assets` bucket and are served by `/api/public/site-assets/$`. Why: public buckets are blocked in this workspace.

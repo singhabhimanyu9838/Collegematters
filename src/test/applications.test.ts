@@ -37,6 +37,7 @@ describe("WhatsApp number", () => {
 
   it("rejects a number that is not valid for the country", () => {
     expect(normalizePhone("IN", "12345")).toBeNull();
+    expect(normalizePhone("IN", "1234567890")).toBeNull();
   });
 });
 
@@ -117,5 +118,7 @@ describe("applications list", () => {
     expect(header).toContain('"Source","Status"');
     expect(line).toContain('"Asha ""AR"" Rao"');
     expect(line).toContain('"whatsapp","New"');
+    expect(line).toContain('"+919876543210","+91"');
+    expect(applicationsToCsv([{ ...base, full_name: "=SUM(A1)" }])).toContain(`"'=SUM(A1)"`);
   });
 });

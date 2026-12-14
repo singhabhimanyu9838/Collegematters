@@ -69,8 +69,9 @@ export function buildWhatsAppLink(whatsappNumber: string, message: string): stri
 }
 
 function csvCell(value: string): string {
-  // A leading = + - @ would run as a formula in spreadsheet apps.
-  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  // A leading = + - @ would run as a formula in spreadsheet apps; a plain phone number is safe.
+  const risky = /^[=+\-@\t\r]/.test(value) && !/^\+\d+$/.test(value);
+  const safe = risky ? `'${value}` : value;
   return `"${safe.replaceAll('"', '""')}"`;
 }
 
