@@ -5,8 +5,7 @@ import { Play } from "lucide-react";
 
 import { playlistIdFromUrl, safeHttpUrl, type SiteSettings } from "@/lib/site-content";
 import { getEpisodes } from "@/lib/site-content.functions";
-import { CtaLink, Eyebrow, Headline, container } from "./primitives";
-import { Reveal } from "./Reveal";
+import { AccentLast, CtaLink, Glow, Headline, SlideLabel, container, slide } from "./primitives";
 
 /**
  * YouTube's player only runs with access to its own origin's storage, so it cannot be a
@@ -31,7 +30,12 @@ function YouTubePlayer({ src }: { src: string }) {
     return () => frame.remove();
   }, [src]);
 
-  return <div ref={holder} className="aspect-video w-full bg-card" />;
+  return (
+    <div
+      ref={holder}
+      className="aspect-video w-full overflow-hidden rounded-2xl border border-border bg-card"
+    />
+  );
 }
 
 export function Episodes({ settings }: { settings: SiteSettings }) {
@@ -55,68 +59,78 @@ export function Episodes({ settings }: { settings: SiteSettings }) {
         : `https://www.youtube.com/embed/${selected}?list=${playlistId}&autoplay=1`;
 
   return (
-    <section id="episodes" className="dark bg-background py-24 text-foreground md:py-36">
+    <section
+      id="episodes"
+      data-slide="3"
+      className={`${slide} border-t border-border bg-background`}
+    >
+      <Glow />
       <div className={container}>
-        <Reveal>
-          <Eyebrow>Previous episodes</Eyebrow>
-          <Headline className="mt-6 max-w-5xl">
-            Real people. Real experiences. Real conversations.
-          </Headline>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Take a look at our previous conversations and discover the experiences we&rsquo;re
-            bringing to students.
-          </p>
-        </Reveal>
-
-        {embedSrc !== null && (
-          <div ref={playerRef} className="mt-14 scroll-mt-24">
-            <YouTubePlayer src={embedSrc} />
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <SlideLabel>03 / Watch our conversations</SlideLabel>
+            <Headline className="mt-5">
+              <AccentLast text="Previous episodes." />
+            </Headline>
+            <p className="mt-4 text-base text-muted-foreground md:text-lg">
+              Real people. Real experiences. Real conversations.
+            </p>
           </div>
-        )}
-
-        {episodes.length > 0 && (
-          <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {episodes.map((episode) => (
-              <li key={episode.id}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelected(episode.id);
-                    playerRef.current?.scrollIntoView({ block: "center" });
-                  }}
-                  aria-pressed={selected === episode.id}
-                  className="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                >
-                  <span className="relative block aspect-video overflow-hidden bg-card">
-                    <img
-                      src={`https://i.ytimg.com/vi/${episode.id}/hqdefault.jpg`}
-                      alt=""
-                      loading="lazy"
-                      width={480}
-                      height={360}
-                      className="size-full object-cover opacity-85 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
-                    />
-                    <span className="absolute bottom-3 left-3 inline-flex size-10 items-center justify-center bg-foreground text-background">
-                      <Play aria-hidden="true" className="size-4 fill-current" />
-                    </span>
-                  </span>
-                  <span className="mt-4 block text-base leading-snug text-foreground/90 group-hover:text-foreground">
-                    <span className="sr-only">Play episode: </span>
-                    {episode.title}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {playlistUrl !== null && (
-          <div className="mt-14">
-            <CtaLink href={playlistUrl} external variant="outline">
+          {playlistUrl !== null && (
+            <CtaLink href={playlistUrl} external>
               Watch all episodes
             </CtaLink>
-          </div>
-        )}
+          )}
+        </div>
+
+        <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1fr)_19rem]">
+          {embedSrc !== null && (
+            <div ref={playerRef} className="scroll-mt-28">
+              <YouTubePlayer src={embedSrc} />
+            </div>
+          )}
+
+          {episodes.length > 0 && (
+            <div className="relative min-w-0">
+              <ul
+                aria-label="Episodes"
+                className="flex gap-3 overflow-x-auto pb-2 lg:absolute lg:inset-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:pb-0 lg:pr-1"
+              >
+                {episodes.map((episode) => (
+                  <li key={episode.id} className="w-52 shrink-0 lg:w-auto">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelected(episode.id);
+                        playerRef.current?.scrollIntoView({ block: "nearest" });
+                      }}
+                      aria-pressed={selected === episode.id}
+                      className="group flex w-full cursor-pointer flex-col gap-3 rounded-xl border border-border bg-card p-2 text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-primary lg:flex-row lg:items-center"
+                    >
+                      <span className="relative block aspect-video w-full shrink-0 overflow-hidden rounded-lg bg-secondary lg:w-28">
+                        <img
+                          src={`https://i.ytimg.com/vi/${episode.id}/mqdefault.jpg`}
+                          alt=""
+                          loading="lazy"
+                          width={320}
+                          height={180}
+                          className="size-full object-cover"
+                        />
+                        <span className="absolute bottom-1.5 left-1.5 inline-flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                          <Play aria-hidden="true" className="size-3 fill-current" />
+                        </span>
+                      </span>
+                      <span className="line-clamp-3 min-w-0 px-1 pb-1 text-[0.8125rem] leading-snug text-muted-foreground group-hover:text-foreground lg:p-0">
+                        <span className="sr-only">Play episode: </span>
+                        {episode.title}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

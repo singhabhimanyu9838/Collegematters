@@ -30,7 +30,10 @@
  */
 
 @theme inline {
-  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-display: "Sora", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+  --shadow-glow: 0 0 34px color-mix(in oklab, var(--primary) 45%, transparent);
+  --shadow-nav: 0 10px 40px -10px oklch(0 0 0 / 60%);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -41,6 +44,9 @@
   --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-nav: var(--nav);
+  --color-primary-soft: var(--primary-soft);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -74,65 +80,46 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-:root {
-  /* Brand: black #0A0A0A, off-white #F7F6F2, white, muted grey. */
-  --radius: 0.125rem;
-  --background: oklch(0.972 0.005 95);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.145 0 0);
-  --primary-foreground: oklch(0.972 0.005 95);
-  --secondary: oklch(0.94 0.006 95);
-  --secondary-foreground: oklch(0.145 0 0);
-  --muted: oklch(0.94 0.006 95);
-  --muted-foreground: oklch(0.47 0.006 95);
-  --accent: oklch(0.94 0.006 95);
-  --accent-foreground: oklch(0.145 0 0);
-  --destructive: oklch(0.52 0.2 27);
-  --destructive-foreground: oklch(0.984 0.003 95);
-  --border: oklch(0.145 0 0 / 14%);
-  --input: oklch(0.145 0 0 / 28%);
-  --ring: oklch(0.145 0 0);
-  --chart-1: oklch(0.145 0 0);
-  --chart-2: oklch(0.4 0 0);
-  --chart-3: oklch(0.55 0 0);
-  --chart-4: oklch(0.7 0 0);
-  --chart-5: oklch(0.85 0 0);
-  --sidebar: oklch(0.972 0.005 95);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.145 0 0);
-  --sidebar-primary-foreground: oklch(0.972 0.005 95);
-  --sidebar-accent: oklch(0.94 0.006 95);
-  --sidebar-accent-foreground: oklch(0.145 0 0);
-  --sidebar-border: oklch(0.145 0 0 / 14%);
-  --sidebar-ring: oklch(0.145 0 0);
-}
-
-/* Inverted (black) sections: add class "dark" to the section. */
+/* College Fixers brand: one dark theme, black with yellow. */
+:root,
 .dark {
   color-scheme: dark;
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.972 0.005 95);
-  --card: oklch(0.19 0 0);
-  --card-foreground: oklch(0.972 0.005 95);
-  --popover: oklch(0.19 0 0);
-  --popover-foreground: oklch(0.972 0.005 95);
-  --primary: oklch(0.972 0.005 95);
-  --primary-foreground: oklch(0.145 0 0);
-  --secondary: oklch(0.24 0 0);
-  --secondary-foreground: oklch(0.972 0.005 95);
-  --muted: oklch(0.24 0 0);
-  --muted-foreground: oklch(0.74 0.006 95);
-  --accent: oklch(0.24 0 0);
-  --accent-foreground: oklch(0.972 0.005 95);
+  --radius: 0.75rem;
+  --background: oklch(0.151 0.004 285.9); /* #0B0B0D */
+  --surface: oklch(0.189 0.008 285.6); /* #131317 */
+  --nav: oklch(0.165 0.006 285.7); /* #0E0E11 */
+  --foreground: oklch(0.967 0.003 84.6); /* #F5F4F2 */
+  --card: oklch(0.207 0.01 285.5); /* #17171C */
+  --card-foreground: oklch(0.967 0.003 84.6);
+  --popover: oklch(0.207 0.01 285.5);
+  --popover-foreground: oklch(0.967 0.003 84.6);
+  --primary: oklch(0.881 0.181 94); /* #FFD400 */
+  --primary-soft: oklch(0.929 0.139 98.8); /* #FFE974 */
+  --primary-foreground: oklch(0.151 0.004 285.9);
+  --secondary: oklch(0.234 0.013 285.3); /* #1D1D24 */
+  --secondary-foreground: oklch(0.967 0.003 84.6);
+  --muted: oklch(0.234 0.013 285.3);
+  --muted-foreground: oklch(0.697 0.017 285.9); /* #9C9CA8 */
+  --accent: oklch(0.234 0.013 285.3);
+  --accent-foreground: oklch(0.967 0.003 84.6);
   --destructive: oklch(0.72 0.17 25);
-  --destructive-foreground: oklch(0.145 0 0);
-  --border: oklch(0.972 0.005 95 / 16%);
-  --input: oklch(0.972 0.005 95 / 32%);
-  --ring: oklch(0.972 0.005 95);
+  --destructive-foreground: oklch(0.151 0.004 285.9);
+  --border: oklch(0.289 0.016 285.3); /* #2A2A33 */
+  --input: oklch(0.289 0.016 285.3);
+  --ring: oklch(0.881 0.181 94);
+  --chart-1: oklch(0.881 0.181 94);
+  --chart-2: oklch(0.929 0.139 98.8);
+  --chart-3: oklch(0.697 0.017 285.9);
+  --chart-4: oklch(0.5 0.016 285.3);
+  --chart-5: oklch(0.289 0.016 285.3);
+  --sidebar: oklch(0.189 0.008 285.6);
+  --sidebar-foreground: oklch(0.967 0.003 84.6);
+  --sidebar-primary: oklch(0.881 0.181 94);
+  --sidebar-primary-foreground: oklch(0.151 0.004 285.9);
+  --sidebar-accent: oklch(0.234 0.013 285.3);
+  --sidebar-accent-foreground: oklch(0.967 0.003 84.6);
+  --sidebar-border: oklch(0.289 0.016 285.3);
+  --sidebar-ring: oklch(0.881 0.181 94);
 }
 
 @layer base {
@@ -150,8 +137,16 @@
     font-family: var(--font-sans);
   }
 
-  section[id] {
-    scroll-margin-top: 4.5rem;
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  /* Slides settle into place on larger screens; phones scroll freely. */
+  @media (min-width: 64rem) and (min-height: 44rem) {
+    html {
+      scroll-snap-type: y proximity;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -161,23 +156,50 @@
   }
 }
 
-/* Small uppercase label used above headlines. */
+/* Small uppercase mono label used above headlines. */
 @utility eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
-/* Editorial serif headline. */
+/* Bold Sora headline. */
 @utility headline {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   text-wrap: balance;
+}
+
+/* Soft yellow light falling from the top of a slide. */
+@utility glow {
+  background: radial-gradient(
+    50% 50% at 50% 0%,
+    color-mix(in oklab, var(--primary) 10%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Yellow light under the floating navigation pill. */
+@utility nav-glow {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  width: 240px;
+  height: 80px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--primary) 22%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
 }
 
 /* Scroll reveal: only hidden once the browser has marked it pending. */

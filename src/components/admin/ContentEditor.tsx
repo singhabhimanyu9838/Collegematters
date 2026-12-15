@@ -10,30 +10,21 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { SiteContent, SiteSettings } from "@/lib/site-content";
 import { publishContent, uploadLogo } from "./content-save";
-import { ListEditor } from "./ListEditor";
 
 type TextKey = Exclude<keyof SiteSettings, "logo_url">;
 
 const TEXT_FIELDS: { key: TextKey; label: string; rows?: number; hint?: string }[] = [
-  { key: "podcast_name", label: "Podcast name" },
-  { key: "tagline", label: "Tagline" },
-  { key: "hero_heading", label: "Hero headline" },
-  { key: "hero_description", label: "Hero description", rows: 5 },
-  {
-    key: "podcast_about",
-    label: "About College Matters",
-    rows: 14,
-    hint: "Leave a blank line between paragraphs.",
-  },
-  { key: "mission", label: "Mission", rows: 3 },
-  { key: "vision", label: "Vision", rows: 7 },
+  { key: "podcast_name", label: "Podcast name", hint: "The last word is shown in yellow." },
+  { key: "hero_heading", label: "Main heading (slide 1)" },
+  { key: "tagline", label: "Tagline (slide 1)", hint: "Shown inside quotation marks." },
+  { key: "hero_description", label: "Supporting line (slide 1)", rows: 2 },
   {
     key: "founder_story",
-    label: "Founder's story",
-    rows: 18,
-    hint: "Leave a blank line between paragraphs. Short one-line paragraphs are shown large.",
+    label: "Why we started (slide 2)",
+    rows: 16,
+    hint: "Leave a blank line between paragraphs. Short paragraphs are shown brighter.",
   },
-  { key: "youtube_playlist_url", label: "YouTube playlist link" },
+  { key: "youtube_playlist_url", label: "YouTube playlist link (slide 3)" },
   { key: "instagram_url", label: "Instagram link" },
   {
     key: "contact_information",
@@ -118,7 +109,7 @@ export function ContentEditor({
               <img
                 src={draft.settings.logo_url}
                 alt="Current logo"
-                className="h-12 w-auto max-w-[200px] border border-border bg-primary object-contain p-2"
+                className="h-12 w-auto max-w-[200px] border border-border bg-background object-contain p-2"
               />
             ) : (
               <span className="text-sm text-muted-foreground">
@@ -140,7 +131,7 @@ export function ContentEditor({
             )}
           </div>
           <p className="text-xs text-muted-foreground">
-            PNG, JPG or WebP under 2 MB. It sits on a black bar, so a light logo works best.
+            PNG, JPG or WebP under 2 MB. It sits on a dark bar, so a light logo works best.
           </p>
         </div>
 
@@ -169,38 +160,6 @@ export function ContentEditor({
           </div>
         ))}
       </fieldset>
-
-      <ListEditor
-        name="topic"
-        title="Podcast topics"
-        titleLabel="Topic"
-        bulletsLabel="Points (one per line)"
-        items={draft.topics}
-        onChange={(topics) => setDraft((current) => ({ ...current, topics }))}
-      />
-      <ListEditor
-        name="guest-category"
-        title="Guest categories"
-        titleLabel="Category"
-        items={draft.guestCategories}
-        onChange={(guestCategories) => setDraft((current) => ({ ...current, guestCategories }))}
-      />
-      <ListEditor
-        name="benefit"
-        title="Guest benefits"
-        titleLabel="Benefit"
-        bodyLabel="Description"
-        items={draft.benefits}
-        onChange={(benefits) => setDraft((current) => ({ ...current, benefits }))}
-      />
-      <ListEditor
-        name="faq"
-        title="FAQ"
-        titleLabel="Question"
-        bodyLabel="Answer"
-        items={draft.faqs}
-        onChange={(faqs) => setDraft((current) => ({ ...current, faqs }))}
-      />
 
       <div className="flex justify-end">{publishButton}</div>
 

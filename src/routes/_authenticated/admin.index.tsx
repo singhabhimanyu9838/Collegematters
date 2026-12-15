@@ -51,7 +51,7 @@ async function fetchApplications(): Promise<GuestApplication[]> {
 }
 
 const APPLICATIONS_KEY = ["admin", "applications"];
-const STAT_STATUSES = ["New", "Contacted", "Interested", "Confirmed"];
+const STAT_STATUSES = ["New", "Contacted", "Confirmed"];
 
 type Open = { kind: "view" | "contact" | "delete"; application: GuestApplication } | null;
 
@@ -138,7 +138,7 @@ function ApplicationsPage() {
     <div className="space-y-8">
       <h1 className="font-display text-4xl">Guest applications</h1>
 
-      <dl className="grid grid-cols-2 gap-px border border-border bg-border md:grid-cols-5">
+      <dl className="grid grid-cols-2 gap-px border border-border bg-border md:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label} className="bg-card p-5">
             <dt className="text-xs text-muted-foreground">{stat.label}</dt>

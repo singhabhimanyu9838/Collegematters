@@ -1,54 +1,52 @@
-import heroAsset from "@/assets/hero-studio.jpg.asset.json";
+import heroAsset from "@/assets/hero-mic.jpg.asset.json";
 import { splitParagraphs, type SiteSettings } from "@/lib/site-content";
-import { CtaLink, container } from "./primitives";
+import { AccentLast, CtaLink, Glow, container, slide } from "./primitives";
 
 export function Hero({ settings }: { settings: SiteSettings }) {
-  const description = splitParagraphs(settings.hero_description);
+  const heading =
+    settings.hero_heading.trim() || settings.podcast_name.trim() || "College Matters.";
+  const tagline = settings.tagline.trim();
+  const supporting = splitParagraphs(settings.hero_description).flat().join(" ");
 
   return (
-    <section
-      id="top"
-      className="dark relative isolate overflow-hidden bg-background text-foreground"
-    >
+    <section id="top" data-slide="1" className={`${slide} bg-background`}>
       <img
         src={heroAsset.url}
-        alt="An empty podcast studio with two microphones facing each other across a table"
+        alt="A studio podcast microphone lit in yellow against a black background"
         fetchPriority="high"
         width={1792}
         height={1008}
-        className="absolute inset-0 -z-20 size-full object-cover object-[70%_center]"
+        className="absolute inset-0 -z-20 size-full object-cover object-[78%_center]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/75 to-background/10 max-md:bg-background/70"
+        className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/85 to-transparent max-lg:bg-background/70"
       />
+      <Glow />
 
-      <div
-        className={`${container} flex min-h-[calc(100svh-4rem)] flex-col justify-end pb-14 pt-24 md:pb-20`}
-      >
-        <p className="eyebrow text-muted-foreground">A podcast by College Fixers</p>
-        <h1 className="headline mt-6 text-[clamp(3.75rem,12.5vw,11.5rem)] leading-[0.86]">
-          {settings.hero_heading || settings.podcast_name}
-        </h1>
-        <p className="mt-8 max-w-2xl font-display text-[clamp(1.5rem,2.6vw,2.25rem)] italic leading-tight">
-          {settings.tagline}
+      <div className={container}>
+        <p className="eyebrow inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-muted-foreground">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />A podcast by
+          College Fixers
         </p>
-
-        <div className="mt-8 max-w-xl space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-          {description.map((lines) => (
-            <p key={lines.join(" ")}>{lines.join(" ")}</p>
-          ))}
-        </div>
+        <h1 className="headline mt-7 text-[clamp(2.75rem,9vw,7rem)]">
+          <AccentLast text={heading} />
+        </h1>
+        {tagline.length > 0 && (
+          <p className="mt-7 max-w-2xl font-display text-[clamp(1.25rem,2.4vw,1.875rem)] font-semibold leading-snug">
+            &ldquo;{tagline}&rdquo;
+          </p>
+        )}
+        {supporting.length > 0 && (
+          <p className="mt-4 max-w-xl text-base text-muted-foreground md:text-lg">{supporting}</p>
+        )}
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <CtaLink href="#apply">Be our next guest</CtaLink>
+          <CtaLink href="#story">Our story</CtaLink>
           <CtaLink href="#episodes" variant="outline">
-            Explore our episodes
+            Previous episodes
           </CtaLink>
         </div>
-        <p className="mt-5 text-sm text-muted-foreground">
-          Guest participation is completely free.
-        </p>
       </div>
     </section>
   );

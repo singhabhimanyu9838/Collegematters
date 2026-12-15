@@ -3,22 +3,40 @@ import { ArrowRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-export const container = "mx-auto w-full max-w-[1320px] px-6 md:px-10";
+export const container = "mx-auto w-full max-w-[1160px] px-6";
 
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("eyebrow text-muted-foreground", className)}>{children}</p>;
+/** One full-screen slide of the public page. */
+export const slide =
+  "relative isolate flex min-h-svh snap-start flex-col justify-center overflow-hidden pb-14 pt-28 md:pb-16";
+
+/** Soft yellow light from the top of a slide. */
+export function Glow({ className }: { className?: string }) {
+  return <div aria-hidden="true" className={cn("glow absolute inset-0 -z-10", className)} />;
+}
+
+export function SlideLabel({ children, className }: { children: ReactNode; className?: string }) {
+  return <p className={cn("eyebrow text-primary", className)}>{children}</p>;
 }
 
 export function Headline({ children, className }: { children: ReactNode; className?: string }) {
+  return <h2 className={cn("headline text-[clamp(2rem,4.6vw,3.75rem)]", className)}>{children}</h2>;
+}
+
+/** Text with its last word in yellow. */
+export function AccentLast({ text }: { text: string }) {
+  const trimmed = text.trim();
+  const cut = trimmed.lastIndexOf(" ");
+  if (cut === -1) return <span className="text-primary">{trimmed}</span>;
   return (
-    <h2 className={cn("headline text-[clamp(2.5rem,6.2vw,5.75rem)]", className)}>{children}</h2>
+    <>
+      {trimmed.slice(0, cut)} <span className="text-primary">{trimmed.slice(cut + 1)}</span>
+    </>
   );
 }
 
 const ctaBase =
-  "group inline-flex items-center justify-center gap-3 px-7 py-4 text-[0.6875rem] font-semibold uppercase tracking-[0.22em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+  "group inline-flex items-center justify-center gap-2.5 rounded-sm px-7 py-4 text-sm font-extrabold uppercase tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
-/** Solid call-to-action that scrolls to a section of the page. */
 export function CtaLink({
   href,
   children,
@@ -39,8 +57,8 @@ export function CtaLink({
       className={cn(
         ctaBase,
         variant === "solid"
-          ? "bg-foreground text-background hover:bg-foreground/85"
-          : "border border-foreground/40 text-foreground hover:border-foreground hover:bg-foreground hover:text-background",
+          ? "bg-primary text-primary-foreground hover:-translate-y-0.5 hover:shadow-glow"
+          : "border border-border text-foreground hover:border-primary hover:text-primary",
         className,
       )}
     >

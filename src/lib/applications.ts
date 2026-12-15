@@ -57,7 +57,7 @@ export function normalizeSource(raw: unknown): string {
 export function defaultWhatsAppMessage(name: string): string {
   return `Hi ${name}, thank you for showing interest in College Matters, a podcast by College Fixers.
 
-We would love to hear more about your journey and discuss how your experiences could help students.
+We would love to hear about your journey and discuss how your experiences could help students.
 
 Let's connect!`;
 }
