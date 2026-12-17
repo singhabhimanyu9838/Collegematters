@@ -6,10 +6,11 @@ import type { SiteSettings } from "@/lib/site-content";
 import { AccentLast } from "./primitives";
 
 const SLIDES = [
-  { href: "#top", label: "Home" },
+  { href: "#top", label: "About" },
   { href: "#story", label: "Our Story" },
   { href: "#episodes", label: "Episodes" },
-  { href: "#apply", label: "Become a Guest" },
+  { href: "#guest", label: "Become a Guest" },
+  { href: "#apply", label: "Apply" },
 ];
 const LINKS = SLIDES.slice(0, 3);
 
@@ -90,13 +91,13 @@ export function SiteNav({ settings }: { settings: SiteSettings }) {
           <div className="relative flex items-center gap-2">
             <span
               aria-label={`Slide ${active} of ${SLIDES.length}`}
-              className="eyebrow px-2 text-primary lg:hidden"
+              className="eyebrow hidden px-2 text-primary sm:inline lg:hidden"
             >
               {counter}
             </span>
             <a
-              href="#apply"
-              className={`${guestButton} hidden px-5 py-2.5 text-[0.84375rem] sm:block`}
+              href="#guest"
+              className={`${guestButton} whitespace-nowrap px-4 py-2.5 text-[0.78125rem] sm:px-5 sm:text-[0.84375rem]`}
             >
               Become a Guest
             </a>
@@ -124,7 +125,7 @@ export function SiteNav({ settings }: { settings: SiteSettings }) {
                     </a>
                   ))}
                   <a
-                    href="#apply"
+                    href="#guest"
                     onClick={() => setOpen(false)}
                     className={`${guestButton} mt-10 px-6 py-4 text-center`}
                   >

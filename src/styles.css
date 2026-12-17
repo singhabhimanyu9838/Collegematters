@@ -86,9 +86,9 @@
   color-scheme: dark;
   --radius: 0.75rem;
   --background: oklch(0.151 0.004 285.9); /* #0B0B0D */
-  --surface: oklch(0.189 0.008 285.6); /* #131317 */
+  --surface: oklch(0.179 0.006 285.8); /* #111114 */
   --nav: oklch(0.165 0.006 285.7); /* #0E0E11 */
-  --foreground: oklch(0.967 0.003 84.6); /* #F5F4F2 */
+  --foreground: oklch(0.97 0 89.9); /* #F5F5F5 */
   --card: oklch(0.207 0.01 285.5); /* #17171C */
   --card-foreground: oklch(0.967 0.003 84.6);
   --popover: oklch(0.207 0.01 285.5);
@@ -99,7 +99,7 @@
   --secondary: oklch(0.234 0.013 285.3); /* #1D1D24 */
   --secondary-foreground: oklch(0.967 0.003 84.6);
   --muted: oklch(0.234 0.013 285.3);
-  --muted-foreground: oklch(0.697 0.017 285.9); /* #9C9CA8 */
+  --muted-foreground: oklch(0.722 0.016 286); /* #A4A4AF */
   --accent: oklch(0.234 0.013 285.3);
   --accent-foreground: oklch(0.967 0.003 84.6);
   --destructive: oklch(0.72 0.17 25);
@@ -214,8 +214,21 @@
     transform 0.8s ease;
 }
 
+/* Items inside a reveal rise in one after another. */
+[data-reveal="pending"] .reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal-item {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal="pending"] {
+  [data-reveal="pending"],
+  [data-reveal="pending"] .reveal-item {
     opacity: 1;
     transform: none;
   }

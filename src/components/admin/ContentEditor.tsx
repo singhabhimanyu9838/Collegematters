@@ -15,16 +15,21 @@ type TextKey = Exclude<keyof SiteSettings, "logo_url">;
 
 const TEXT_FIELDS: { key: TextKey; label: string; rows?: number; hint?: string }[] = [
   { key: "podcast_name", label: "Podcast name", hint: "The last word is shown in yellow." },
-  { key: "hero_heading", label: "Main heading (slide 1)" },
-  { key: "tagline", label: "Tagline (slide 1)", hint: "Shown inside quotation marks." },
-  { key: "hero_description", label: "Supporting line (slide 1)", rows: 2 },
+  { key: "hero_heading", label: "Main heading (section 1)" },
+  { key: "tagline", label: "Tagline (section 1)", hint: "Shown inside quotation marks." },
+  {
+    key: "hero_description",
+    label: "Description (section 1)",
+    rows: 6,
+    hint: "Leave a blank line between paragraphs.",
+  },
   {
     key: "founder_story",
-    label: "Why we started (slide 2)",
-    rows: 16,
-    hint: "Leave a blank line between paragraphs. Short paragraphs are shown brighter.",
+    label: "Our story timeline (section 2)",
+    rows: 18,
+    hint: "One stage per block: its title on the first line, its text underneath, and a blank line between stages. The last stage is highlighted.",
   },
-  { key: "youtube_playlist_url", label: "YouTube playlist link (slide 3)" },
+  { key: "youtube_playlist_url", label: "YouTube playlist link (section 3)" },
   { key: "instagram_url", label: "Instagram link" },
   {
     key: "contact_information",

@@ -6,6 +6,7 @@ import { normalizePhone } from "./phone";
 export type SubmitResult = { ok: true } | { ok: false; field: "phone" | "form"; message: string };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const NOTIFY_WAIT_MS = 5000;
 
 export async function storeGuestApplication(input: GuestApplicationInput): Promise<SubmitResult> {
   const phone = normalizePhone(input.countryIso, input.phone);
@@ -54,13 +55,27 @@ export async function storeGuestApplication(input: GuestApplicationInput): Promi
   }
   if (isBot) return { ok: true };
 
-  await notifyOwner(
+  // The application is already saved, so a slow or failed email never holds up the visitor.
+  const email = notifyOwner(
     {
       subject: "New College Matters guest application",
       text: `Name: ${input.fullName}\nWhatsApp: ${phone.e164}\nWhat they do: ${profession ?? "-"}\nSource: ${source}\n\nOpen the admin dashboard to follow up.`,
     },
     { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `guest-application-${id}` },
+  ).then(
+    () => "sent",
+    (error: unknown) => {
+      console.error("Owner notification failed", error instanceof Error ? error.message : error);
+      return "failed";
+    },
   );
+  const outcome = await Promise.race([
+    email,
+    new Promise<string>((resolve) => {
+      setTimeout(() => resolve("slow"), NOTIFY_WAIT_MS);
+    }),
+  ]);
+  if (outcome === "slow") console.error("Owner notification still pending after the wait");
   return { ok: true };
 }
 
@@ -84,7 +99,7 @@ export async function startAdminAccount(email: string, password: string, origin:
   const { error } = await client.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: `${origin}/auth` },
+    options: { emailRedirectTo: `${origin}/admin/login` },
   });
   if (error) console.error("Admin account setup failed", error.message);
 }

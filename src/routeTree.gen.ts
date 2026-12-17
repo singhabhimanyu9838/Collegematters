@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as GuestRouteImport } from './routes/guest'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminContentRouteImport } from './routes/_authenticated/admin.content'
 import { Route as ApiPublicSiteAssetsSplatRouteImport } from './routes/api/public/site-assets/$'
@@ -48,6 +49,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/guest': typeof GuestRoute
   '/privacy': typeof PrivacyRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/admin/login': typeof AdminLoginRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/api/public/site-assets/$': typeof ApiPublicSiteAssetsSplatRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/guest': typeof GuestRoute
   '/privacy': typeof PrivacyRoute
+  '/admin/login': typeof AdminLoginRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/api/public/site-assets/$': typeof ApiPublicSiteAssetsSplatRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/guest': typeof GuestRoute
   '/privacy': typeof PrivacyRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/admin/login': typeof AdminLoginRoute
   '/_authenticated/admin/content': typeof AuthenticatedAdminContentRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/api/public/site-assets/$': typeof ApiPublicSiteAssetsSplatRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
     | '/guest'
     | '/privacy'
     | '/admin'
+    | '/admin/login'
     | '/admin/content'
     | '/admin/'
     | '/api/public/site-assets/$'
@@ -114,6 +124,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/guest'
     | '/privacy'
+    | '/admin/login'
     | '/admin/content'
     | '/admin'
     | '/api/public/site-assets/$'
@@ -125,6 +136,7 @@ export interface FileRouteTypes {
     | '/guest'
     | '/privacy'
     | '/_authenticated/admin'
+    | '/admin/login'
     | '/_authenticated/admin/content'
     | '/_authenticated/admin/'
     | '/api/public/site-assets/$'
@@ -136,6 +148,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   GuestRoute: typeof GuestRoute
   PrivacyRoute: typeof PrivacyRoute
+  AdminLoginRoute: typeof AdminLoginRoute
   ApiPublicSiteAssetsSplatRoute: typeof ApiPublicSiteAssetsSplatRoute
 }
 
@@ -182,6 +195,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
@@ -237,6 +257,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   GuestRoute: GuestRoute,
   PrivacyRoute: PrivacyRoute,
+  AdminLoginRoute: AdminLoginRoute,
   ApiPublicSiteAssetsSplatRoute: ApiPublicSiteAssetsSplatRoute,
 }
 export const routeTree = rootRouteImport

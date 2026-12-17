@@ -30,9 +30,11 @@ function SuccessScreen({ onReset }: { onReset: () => void }) {
       <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground">
         <Check aria-hidden="true" className="size-7" />
       </span>
-      <h3 className="headline mt-6 text-2xl md:text-3xl">Thank you for your interest!</h3>
+      <h3 className="headline mt-6 text-2xl md:text-3xl">
+        Thank you for your interest in College Matters!
+      </h3>
       <p className="mx-auto mt-4 max-w-sm leading-relaxed text-muted-foreground">
-        We&rsquo;ve received your application. Our team will connect with you on WhatsApp soon.
+        Our team will connect with you on WhatsApp soon.
       </p>
       <a
         href="#top"
@@ -135,9 +137,6 @@ export function GuestForm({ source, disabled = false }: { source: string; disabl
         <SuccessScreen onReset={reset} />
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
-          <h3 className="headline text-2xl md:text-[1.75rem]">
-            Become our next <span className="text-primary">guest.</span>
-          </h3>
           <div>
             <label htmlFor="guest-name" className={labelClass}>
               Full name
@@ -248,7 +247,7 @@ export function GuestForm({ source, disabled = false }: { source: string; disabl
             className="inline-flex h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-sm bg-primary px-7 text-sm font-extrabold uppercase tracking-wide text-primary-foreground transition hover:shadow-glow disabled:cursor-not-allowed disabled:opacity-60"
           >
             {mutation.isPending && <Loader2 aria-hidden="true" className="size-4 animate-spin" />}
-            {mutation.isPending ? "Sending" : "Let's connect"}
+            {mutation.isPending ? "Sending" : "Submit application"}
           </button>
           {disabled && (
             <p className="text-sm text-muted-foreground">

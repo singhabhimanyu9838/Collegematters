@@ -38,6 +38,9 @@ function YouTubePlayer({ src }: { src: string }) {
   );
 }
 
+/** The brief asks for a handful of previews, not the whole playlist. */
+const MAX_PREVIEWS = 4;
+
 export function Episodes({ settings }: { settings: SiteSettings }) {
   const playlistId = playlistIdFromUrl(settings.youtube_playlist_url);
   const playlistUrl = safeHttpUrl(settings.youtube_playlist_url);
@@ -68,13 +71,10 @@ export function Episodes({ settings }: { settings: SiteSettings }) {
       <div className={container}>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <SlideLabel>03 / Watch our conversations</SlideLabel>
-            <Headline className="mt-5">
-              <AccentLast text="Previous episodes." />
+            <SlideLabel>03 / Previous episodes</SlideLabel>
+            <Headline className="mt-5 max-w-4xl text-[clamp(1.75rem,3.4vw,2.75rem)]">
+              <AccentLast text="Real people. Real experiences. Real conversations." />
             </Headline>
-            <p className="mt-4 text-base text-muted-foreground md:text-lg">
-              Real people. Real experiences. Real conversations.
-            </p>
           </div>
           {playlistUrl !== null && (
             <CtaLink href={playlistUrl} external>
@@ -94,9 +94,9 @@ export function Episodes({ settings }: { settings: SiteSettings }) {
             <div className="relative min-w-0">
               <ul
                 aria-label="Episodes"
-                className="flex gap-3 overflow-x-auto pb-2 lg:absolute lg:inset-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:pb-0 lg:pr-1"
+                className="flex gap-3 overflow-x-auto pb-2 lg:absolute lg:inset-0 lg:flex-col lg:overflow-hidden lg:pb-0"
               >
-                {episodes.map((episode) => (
+                {episodes.slice(0, MAX_PREVIEWS).map((episode) => (
                   <li key={episode.id} className="w-52 shrink-0 lg:w-auto">
                     <button
                       type="button"

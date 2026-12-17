@@ -6,7 +6,7 @@ export function Hero({ settings }: { settings: SiteSettings }) {
   const heading =
     settings.hero_heading.trim() || settings.podcast_name.trim() || "College Matters.";
   const tagline = settings.tagline.trim();
-  const supporting = splitParagraphs(settings.hero_description).flat().join(" ");
+  const description = splitParagraphs(settings.hero_description).map((lines) => lines.join(" "));
 
   return (
     <section id="top" data-slide="1" className={`${slide} bg-background`}>
@@ -20,7 +20,7 @@ export function Hero({ settings }: { settings: SiteSettings }) {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/85 to-transparent max-lg:bg-background/70"
+        className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/85 to-transparent max-lg:bg-background/75"
       />
       <Glow />
 
@@ -37,15 +37,19 @@ export function Hero({ settings }: { settings: SiteSettings }) {
             &ldquo;{tagline}&rdquo;
           </p>
         )}
-        {supporting.length > 0 && (
-          <p className="mt-4 max-w-xl text-base text-muted-foreground md:text-lg">{supporting}</p>
+        {description.length > 0 && (
+          <div className="mt-5 max-w-xl space-y-3 text-base leading-relaxed text-muted-foreground md:text-[1.0625rem]">
+            {description.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         )}
 
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <CtaLink href="#story">Our story</CtaLink>
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <CtaLink href="#episodes" variant="outline">
-            Previous episodes
+            Explore episodes
           </CtaLink>
+          <CtaLink href="#guest">Become a guest</CtaLink>
         </div>
       </div>
     </section>

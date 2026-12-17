@@ -49,7 +49,9 @@ Common findings:
 ## Architecture
 
 - Public page content comes from `website_settings` and `website_content` through `getSiteContent`; sections render from it and never hard-code editable text. Why: admins edit content without code changes.
-- The public page is exactly four full-screen slides (`Hero`, `Story`, `Episodes`, `GuestSlide`), each a `<section data-slide="n">`; the footer line lives inside the last slide. Why: the owner wants no other public sections, and the slide counter reads `data-slide`.
+- The public page is exactly five full-screen sections (`Hero`, `OurStory`, `Episodes`, `BecomeGuest`, `GuestSlide`), each a `<section data-slide="n">`; the footer line lives inside the last one. Why: the owner wants no other public sections, and the slide counter reads `data-slide`.
+- `OurStory` builds its timeline from `founder_story`: one stage per blank-line-separated block, first line the title. Why: the admin edits stages as plain text.
+- Admin sign-in lives at `/admin/login`; `/auth` only redirects there. Why: the owner fixed that address.
 - One dark theme: `:root` and `.dark` share the same tokens in `src/styles.css`. Why: the brand has no light mode.
 - `SitePage` is the single public page component, reused by `/`, `/guest` and the admin preview. Why: the preview must match what gets published.
 - Guest applications are written only by the `submitGuestApplication` server function with the admin client; there is no anon insert policy. Why: server-side validation, duplicate check and bot trap can't be bypassed.

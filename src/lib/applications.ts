@@ -55,11 +55,7 @@ export function normalizeSource(raw: unknown): string {
 }
 
 export function defaultWhatsAppMessage(name: string): string {
-  return `Hi ${name}, thank you for showing interest in College Matters, a podcast by College Fixers.
-
-We would love to hear about your journey and discuss how your experiences could help students.
-
-Let's connect!`;
+  return `Hi ${name}, thank you for showing interest in College Matters, a podcast by College Fixers. We would love to hear your journey and discuss how your experiences could help students. Let's connect!`;
 }
 
 /** Official click-to-chat link: digits only (country code + number) and a URL-encoded message. */

@@ -78,8 +78,8 @@ describe("outreach source", () => {
 
 describe("contact on WhatsApp", () => {
   it("prefills the guest's name in the message", () => {
-    expect(defaultWhatsAppMessage("Asha")).toContain(
-      "Hi Asha, thank you for showing interest in College Matters, a podcast by College Fixers.",
+    expect(defaultWhatsAppMessage("Asha")).toBe(
+      "Hi Asha, thank you for showing interest in College Matters, a podcast by College Fixers. We would love to hear your journey and discuss how your experiences could help students. Let's connect!",
     );
   });
 
