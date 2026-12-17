@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Collegematters
+
+Build the website described in the attached master project prompt: "MASTER PROJECT PROMPT: COLLEGE MATTERS — Premium Podcast Website & Guest Outreach Platform". Follow the attached file in full as the complete specification (brand identity, mission, vision, sections, guest application form via WhatsApp, and all other parts).
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://collegematters.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6eac8f4a-be2e-4460-832e-2da5b5509c43).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
