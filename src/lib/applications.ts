@@ -13,6 +13,12 @@ export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 export interface GuestApplication {
   id: string;
   full_name: string;
+  email?: string | null;
+  country_iso?: string | null;
+  bot_flagged?: boolean | null;
+  owner_mail?: string | null;
+  guest_mail?: string | null;
+  mail_retry_at?: string | null;
   whatsapp_number: string;
   country_code: string | null;
   profession: string | null;
@@ -23,6 +29,7 @@ export interface GuestApplication {
 }
 
 export const guestApplicationSchema = z.object({
+  email: z.string().trim().max(254).email("Enter a valid email address.").toLowerCase(),
   fullName: z
     .string()
     .trim()
@@ -74,6 +81,7 @@ function csvCell(value: string): string {
 export function applicationsToCsv(rows: GuestApplication[]): string {
   const header = [
     "Full Name",
+    "Email",
     "WhatsApp Number",
     "Country Code",
     "Profession",
@@ -81,10 +89,16 @@ export function applicationsToCsv(rows: GuestApplication[]): string {
     "Status",
     "WhatsApp Consent",
     "Submitted At",
+    "Country ISO",
+    "Admin email status",
+    "Guest email status",
+    "Email retry at",
+    "Bot flag",
   ];
   const lines = rows.map((row) =>
     [
       row.full_name,
+      row.email ?? "",
       row.whatsapp_number,
       row.country_code ?? "",
       row.profession ?? "",
@@ -92,6 +106,11 @@ export function applicationsToCsv(rows: GuestApplication[]): string {
       row.application_status,
       row.whatsapp_consent ? "Yes" : "No",
       row.created_at,
+      row.country_iso ?? "",
+      row.owner_mail ?? "",
+      row.guest_mail ?? "",
+      row.mail_retry_at ?? "",
+      row.bot_flagged == null ? "" : row.bot_flagged ? "Yes" : "No",
     ]
       .map(csvCell)
       .join(","),
@@ -107,7 +126,7 @@ export interface ApplicationFilters {
   to?: string;
 }
 
-/** Search (name, number, profession) plus status, source and submission-date range filters. */
+/** Search (name, email, number, profession) plus status, source and submission-date range filters. */
 export function filterApplications(
   rows: GuestApplication[],
   filters: ApplicationFilters,
@@ -120,8 +139,8 @@ export function filterApplications(
     if (filters.from && day < filters.from) return false;
     if (filters.to && day > filters.to) return false;
     if (q.length === 0) return true;
-    return [row.full_name, row.whatsapp_number, row.profession ?? ""].some((field) =>
-      field.toLowerCase().includes(q),
+    return [row.full_name, row.email ?? "", row.whatsapp_number, row.profession ?? ""].some(
+      (field) => field.toLowerCase().includes(q),
     );
   });
 }

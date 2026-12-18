@@ -1,15 +1,15 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
-import { supabase } from "@/integrations/supabase/client";
+import { auth } from "@/lib/firebase";
 
 // Everything under _authenticated/ needs a signed-in user. The session lives in the
 // browser, so this gate runs client-side only.
 export const Route = createFileRoute("/_authenticated")({
-  ssr: false,
   beforeLoad: async () => {
-    const { data } = await supabase.auth.getUser();
-    if (!data.user) throw redirect({ to: "/admin/login" });
-    return { userId: data.user.id, userEmail: data.user.email ?? "" };
+    await auth.authStateReady();
+    const user = auth.currentUser;
+    if (!user) throw redirect({ to: "/admin/login" });
+    return { userId: user.uid, userEmail: user.email ?? "" };
   },
   component: AuthenticatedLayout,
 });

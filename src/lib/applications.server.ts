@@ -1,12 +1,13 @@
-import { notifyOwner } from "@lovable.dev/email-js";
+import { getFirestore } from "../../functions/db";
+import { notifyApplication } from "../../functions/mail";
 
 import { normalizeSource, type GuestApplicationInput } from "./applications";
 import { normalizePhone } from "./phone";
 
-export type SubmitResult = { ok: true } | { ok: false; field: "phone" | "form"; message: string };
+export type SubmitResult =
+  { ok: true; notice?: string } | { ok: false; field: "phone" | "form"; message: string };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const NOTIFY_WAIT_MS = 5000;
 
 export async function storeGuestApplication(input: GuestApplicationInput): Promise<SubmitResult> {
   const phone = normalizePhone(input.countryIso, input.phone);
@@ -18,88 +19,122 @@ export async function storeGuestApplication(input: GuestApplicationInput): Promi
     };
   }
 
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-  // The same number sent again within a day is the same application: confirm it, store nothing new.
-  const since = new Date(Date.now() - DAY_MS).toISOString();
-  const existing = await supabaseAdmin
-    .from("guest_applications")
-    .select("id")
-    .eq("whatsapp_number", phone.e164)
-    .gte("created_at", since)
-    .limit(1);
-  if (existing.error) {
-    console.error("Guest application lookup failed", existing.error.message);
-    return { ok: false, field: "form", message: "Something went wrong. Please try again." };
-  }
-  if (existing.data.length > 0) return { ok: true };
-
   const id = crypto.randomUUID();
   const isBot = input.trap.length > 0;
   const source = normalizeSource(input.source);
   const profession = input.profession.length > 0 ? input.profession : null;
-  const { error } = await supabaseAdmin.from("guest_applications").insert({
-    id,
-    full_name: input.fullName,
-    whatsapp_number: phone.e164,
-    country_code: phone.countryCode,
-    profession,
-    whatsapp_consent: true,
-    source,
-    // A filled hidden field marks a bot: kept out of the way, never emailed.
-    application_status: isBot ? "Archived" : "New",
+  const db = getFirestore();
+  const list = db.collection("guest_applications");
+  const saved = await db.runTransaction(async (transaction) => {
+    const existing = await transaction.get(list.where("whatsapp_number", "==", phone.e164));
+    const since = Date.now() - DAY_MS;
+    const previous = existing.docs.find(
+      (row) => row.get("bot_flagged") !== true && Date.parse(row.get("created_at")) >= since,
+    );
+    if (previous) {
+      if (
+        isBot ||
+        previous.get("email") !== input.email ||
+        previous.get("mail_retry_at") ||
+        Date.parse(previous.get("created_at")) > Date.now() - 5 * 60 * 1000
+      )
+        return false;
+      // Reserve a single retry atomically. Use the original application for the alert.
+      transaction.update(previous.ref, {
+        mail_retry_at: new Date().toISOString(),
+        owner_mail: "Pending",
+        guest_mail: "Pending",
+      });
+      return {
+        sendConfirmation: true,
+        id: previous.id,
+        details: {
+          ...input,
+          fullName: previous.get("full_name"),
+          profession: previous.get("profession") ?? "",
+        },
+        source: previous.get("source") ?? "direct",
+        retry: true,
+      };
+    }
+    const priorEmails = await transaction.get(list.where("email", "==", input.email));
+    const recentEmail = priorEmails.docs.some(
+      (row) => row.get("bot_flagged") !== true && Date.parse(row.get("created_at")) >= since,
+    );
+    transaction.create(list.doc(id), {
+      created_at: new Date().toISOString(),
+      id,
+      email: input.email,
+      full_name: input.fullName,
+      whatsapp_number: phone.e164,
+      country_code: phone.countryCode,
+      country_iso: input.countryIso,
+      owner_mail: isBot ? "Skipped" : "Pending",
+      guest_mail: isBot || recentEmail ? "Skipped" : "Pending",
+      profession,
+      whatsapp_consent: true,
+      source,
+      // A filled hidden field marks a bot: kept out of the way, never emailed.
+      bot_flagged: isBot,
+      application_status: isBot ? "Archived" : "New",
+    });
+    return { sendConfirmation: !recentEmail, id, details: input, source, retry: false };
   });
-  if (error) {
-    console.error("Guest application insert failed", error.message);
-    return { ok: false, field: "form", message: "Something went wrong. Please try again." };
+  if (!saved || isBot) {
+    console.info("Guest mail skipped", isBot ? "bot trap" : "duplicate phone");
+    if (!isBot)
+      return {
+        ok: true,
+        notice:
+          "No new email was sent. Each application allows one resend after five minutes using the original WhatsApp number and email.",
+      };
+  } else {
+    let ownerMail = "Failed";
+    let guestMail = saved.sendConfirmation ? "Failed" : "Skipped";
+    try {
+      const accepted = await notifyApplication(
+        saved.details,
+        phone.e164,
+        saved.source,
+        saved.sendConfirmation,
+      );
+      if (accepted?.[0]) ownerMail = "Accepted by Gmail";
+      if (accepted?.[1]) guestMail = "Accepted by Gmail";
+      if (accepted)
+        console.info("Guest application SMTP results", {
+          id: saved.id,
+          ownerAccepted: accepted[0],
+          guestAccepted: accepted[1] ?? "skipped",
+        });
+      if (!saved.sendConfirmation)
+        return {
+          ok: true,
+          notice:
+            "Application saved. No additional confirmation was sent. Please check your inbox and spam folder.",
+        };
+      if (!accepted?.[1])
+        return {
+          ok: true,
+          notice: "Your application is saved, but we could not send a confirmation email.",
+        };
+      if (saved.retry)
+        return {
+          ok: true,
+          notice:
+            "We resent your confirmation. Check your inbox and spam folder. Your original application is still on file.",
+        };
+    } catch {
+      console.error("Could not prepare application emails", saved.id);
+      return {
+        ok: true,
+        notice: "Your application is saved, but we could not send a confirmation email.",
+      };
+    } finally {
+      await list
+        .doc(saved.id)
+        .update({ owner_mail: ownerMail, guest_mail: guestMail })
+        .catch(() => console.error("Could not record email status", saved.id));
+    }
   }
-  if (isBot) return { ok: true };
-
-  // The application is already saved, so a slow or failed email never holds up the visitor.
-  const email = notifyOwner(
-    {
-      subject: "New College Matters guest application",
-      text: `Name: ${input.fullName}\nWhatsApp: ${phone.e164}\nWhat they do: ${profession ?? "-"}\nSource: ${source}\n\nOpen the admin dashboard to follow up.`,
-    },
-    { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `guest-application-${id}` },
-  ).then(
-    () => "sent",
-    (error: unknown) => {
-      console.error("Owner notification failed", error instanceof Error ? error.message : error);
-      return "failed";
-    },
-  );
-  const outcome = await Promise.race([
-    email,
-    new Promise<string>((resolve) => {
-      setTimeout(() => resolve("slow"), NOTIFY_WAIT_MS);
-    }),
-  ]);
-  if (outcome === "slow") console.error("Owner notification still pending after the wait");
   return { ok: true };
-}
-
-/** Starts an account only for an approved admin email; the email link confirms ownership. */
-export async function startAdminAccount(email: string, password: string, origin: string) {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const approved = await supabaseAdmin
-    .from("admin_emails")
-    .select("email")
-    .eq("email", email.toLowerCase())
-    .maybeSingle();
-  if (approved.error || !approved.data) return;
-
-  const { createClient } = await import("@supabase/supabase-js");
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  if (!url || !key) return;
-  const client = createClient(url, key, {
-    auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
-  });
-  const { error } = await client.auth.signUp({
-    email,
-    password,
-    options: { emailRedirectTo: `${origin}/admin/login` },
-  });
-  if (error) console.error("Admin account setup failed", error.message);
 }

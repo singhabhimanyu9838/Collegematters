@@ -43,6 +43,7 @@ describe("WhatsApp number", () => {
 
 describe("guest application form", () => {
   const valid = {
+    email: "guest@example.org",
     fullName: "Asha Rao",
     countryIso: "IN",
     phone: "9876543210",

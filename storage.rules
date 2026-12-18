@@ -1,0 +1,11 @@
+rules_version = '2';
+service firebase.storage {
+ match /b/{bucket}/o {
+  match /logo/{name} {
+   allow get: if true;
+   allow create: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'singhabhi983886@gmail.com' && request.auth.token.firebase.sign_in_provider == 'password'
+     && request.resource.size <= 2097152
+     && request.resource.contentType.matches('image/(png|jpeg|webp)');
+  }
+ }
+}

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { Play } from "lucide-react";
 
 import { playlistIdFromUrl, safeHttpUrl, type SiteSettings } from "@/lib/site-content";
@@ -44,7 +43,7 @@ const MAX_PREVIEWS = 4;
 export function Episodes({ settings }: { settings: SiteSettings }) {
   const playlistId = playlistIdFromUrl(settings.youtube_playlist_url);
   const playlistUrl = safeHttpUrl(settings.youtube_playlist_url);
-  const fetchEpisodes = useServerFn(getEpisodes);
+  const fetchEpisodes = getEpisodes;
   const { data: episodes = [] } = useQuery({
     queryKey: ["episodes", playlistId],
     queryFn: () => fetchEpisodes({ data: { playlistId: playlistId ?? "" } }),

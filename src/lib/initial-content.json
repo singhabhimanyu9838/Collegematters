@@ -1,0 +1,284 @@
+{
+  "settings": {
+    "podcast_name": "College Matters",
+    "tagline": "The conversations we wish we had before choosing our future.",
+    "hero_heading": "COLLEGE MATTERS.",
+    "hero_description": "College Matters is a student-focused podcast where we bring together people from different backgrounds to share real experiences, insights and practical guidance.\n\nOur mission is to help students choose the right college, the right branch and make better-informed decisions about their future.",
+    "podcast_about": "College Matters is a student-focused podcast by College Fixers.\n\nWe bring together entrepreneurs, industry professionals, educators, college alumni, creators and people with unique experiences to have meaningful conversations about education, colleges, careers, opportunities and life.\n\nOur mission is simple: to help students make informed decisions about their colleges, branches and future careers through real experiences and practical insights.\n\nEvery year, thousands of students make important decisions about their education without fully understanding the opportunities, challenges and possibilities ahead of them.\n\nWhich college should I choose?\nWhich branch is right for me?\nWhat opportunities will I get after graduation?\nWhat skills should I develop?\nWhat does the industry actually expect?\n\nThese are questions that deserve better answers.\n\nWe believe students shouldn't have to figure everything out alone.\n\nThrough College Matters, we want to make real experiences and valuable perspectives accessible to students so they can make better-informed decisions about their future.",
+    "mission": "To help students choose the right college, the right branch and make informed decisions before starting their university journey.",
+    "vision": "To create a platform where students can access real-world experiences, practical knowledge and guidance from people who have already experienced different educational, professional and entrepreneurial journeys.\n\nWe want to reduce the information gap between students and the people who can guide them.\n\nWe want students to make decisions based on better understanding rather than confusion, incomplete information or social pressure.",
+    "founder_story": "2023: College Search\nBig ambitions, but nobody to guide me while choosing a college.\n\nThe Reality\nI chose Electrical Engineering at a state government engineering college in a Tier 3 city. The exposure and opportunities were different from what I had imagined.\n\nThe Realisation\nI often wished someone could have guided me.\n\nCollege Fixers\nThat's why I started College Fixers — for my younger self.\n\nCollege Matters\nThrough College Matters, we bring experienced people into conversations so the next generation can make better decisions.",
+    "youtube_playlist_url": "https://youtube.com/playlist?list=PLijfVSMiiSpLlTpQLzOtNU9OkZRcbyToB",
+    "instagram_url": "https://www.instagram.com/college.fixerss",
+    "contact_information": "workteamfixers@gmail.com",
+    "logo_url": ""
+  },
+  "content": [
+    {
+      "id": "a32b0c3d-44b0-4827-9780-ef5b8d5ade4d",
+      "section": "guest_category",
+      "title": "Career and Business Experts",
+      "body": "",
+      "items": [],
+      "sort_order": 8
+    },
+    {
+      "id": "488d44d3-5894-4ca5-b2ab-1b97a43dd707",
+      "section": "guest_category",
+      "title": "Content Creators and Influencers",
+      "body": "",
+      "items": [],
+      "sort_order": 5
+    },
+    {
+      "id": "8256e3bc-4bd9-465f-bb29-d3a11eafc654",
+      "section": "topic",
+      "title": "College & Education",
+      "body": "",
+      "items": [
+        "College selection",
+        "Engineering branches",
+        "University experiences",
+        "Campus life",
+        "Higher education",
+        "Academic decisions"
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "4e872f0c-26e3-457d-9fab-30124c30d988",
+      "section": "faq",
+      "title": "What topics can we discuss?",
+      "body": "College selection, engineering branches, careers, placements, entrepreneurship, technology, personal journeys, education and many other relevant subjects.",
+      "items": [],
+      "sort_order": 6
+    },
+    {
+      "id": "f60df49d-145a-4749-bf96-e364ce65f1da",
+      "section": "guest_category",
+      "title": "People with Unconventional Experiences",
+      "body": "",
+      "items": [],
+      "sort_order": 9
+    },
+    {
+      "id": "e382985d-1b2a-430b-9c35-b3f1a514896c",
+      "section": "faq",
+      "title": "Is the podcast recorded online or offline?",
+      "body": "All our podcast recordings are conducted online.",
+      "items": [],
+      "sort_order": 4
+    },
+    {
+      "id": "09469a74-05c0-4955-9b93-74112b81cea9",
+      "section": "faq",
+      "title": "What is College Matters?",
+      "body": "College Matters is a student-focused podcast by College Fixers where we bring together people from different backgrounds to share experiences and insights that can help students make better decisions about education, careers and opportunities.",
+      "items": [],
+      "sort_order": 1
+    },
+    {
+      "id": "82adc380-7d2c-4a15-97c4-fe46c6448844",
+      "section": "faq",
+      "title": "Is there any fee for becoming a guest?",
+      "body": "No. Guest participation is completely free.",
+      "items": [],
+      "sort_order": 3
+    },
+    {
+      "id": "ca142ab5-5bd3-4f59-8522-aea1b9316d01",
+      "section": "faq",
+      "title": "How will your team contact me?",
+      "body": "Our team will contact you on the WhatsApp number submitted through the application form.",
+      "items": [],
+      "sort_order": 7
+    },
+    {
+      "id": "d5c9b97c-fed2-4b0e-9aa3-c0d9cb2573cc",
+      "section": "topic",
+      "title": "Entrepreneurship & Startups",
+      "body": "",
+      "items": [
+        "Starting a business",
+        "Building products",
+        "Startup journeys",
+        "Business failures",
+        "Funding and growth",
+        "Lessons from founders"
+      ],
+      "sort_order": 3
+    },
+    {
+      "id": "6721ac96-2aff-4843-b3c3-36ae758a857f",
+      "section": "faq",
+      "title": "Do I need to be famous to become a guest?",
+      "body": "Absolutely not. We value meaningful experiences and insights over popularity.",
+      "items": [],
+      "sort_order": 5
+    },
+    {
+      "id": "5c7952f3-a729-4922-9b1b-08e21023b0fc",
+      "section": "faq",
+      "title": "How long will the recording take?",
+      "body": "The recording schedule and expected duration will be discussed with guests individually.",
+      "items": [],
+      "sort_order": 8
+    },
+    {
+      "id": "0cfe978f-97cb-4712-aba9-b017c2c20645",
+      "section": "guest_category",
+      "title": "Entrepreneurs and Founders",
+      "body": "",
+      "items": [],
+      "sort_order": 1
+    },
+    {
+      "id": "ab6cf476-f70e-4469-a230-579c54075c1b",
+      "section": "benefit",
+      "title": "Be Part of Something Meaningful",
+      "body": "Contribute to conversations focused on learning, awareness and better decision-making.",
+      "items": [],
+      "sort_order": 4
+    },
+    {
+      "id": "109ebad2-15f0-457a-8a32-159556e8700a",
+      "section": "benefit",
+      "title": "Help Students",
+      "body": "Share experiences and knowledge that could help students make better-informed decisions.",
+      "items": [],
+      "sort_order": 1
+    },
+    {
+      "id": "7264f545-6ff9-4dac-aed5-ec5fd15a5fbc",
+      "section": "topic",
+      "title": "Personal Journeys",
+      "body": "",
+      "items": [
+        "Success stories",
+        "Failures and setbacks",
+        "Unconventional career paths",
+        "Life lessons",
+        "Personal growth",
+        "Experiences worth sharing"
+      ],
+      "sort_order": 5
+    },
+    {
+      "id": "1ee7ca68-9592-4f2b-b262-3a0037de8427",
+      "section": "topic",
+      "title": "Industry & Technology",
+      "body": "",
+      "items": [
+        "Industry expectations",
+        "Emerging technologies",
+        "Artificial intelligence",
+        "Engineering careers",
+        "Technical skills",
+        "Future opportunities"
+      ],
+      "sort_order": 4
+    },
+    {
+      "id": "a74346f1-946f-442d-af19-37242e294f32",
+      "section": "guest_category",
+      "title": "IITians and College Alumni",
+      "body": "",
+      "items": [],
+      "sort_order": 2
+    },
+    {
+      "id": "e2c18771-a762-4395-a60d-7e3e7ea84d87",
+      "section": "guest_category",
+      "title": "Educators and Mentors",
+      "body": "",
+      "items": [],
+      "sort_order": 4
+    },
+    {
+      "id": "676cce15-66dd-4d68-b88b-fe0c492ffd3a",
+      "section": "guest_category",
+      "title": "Industry Professionals",
+      "body": "",
+      "items": [],
+      "sort_order": 3
+    },
+    {
+      "id": "7297aa1a-f554-47ed-8d96-feb9ad6f4991",
+      "section": "guest_category",
+      "title": "Students with Unique Journeys",
+      "body": "",
+      "items": [],
+      "sort_order": 7
+    },
+    {
+      "id": "4a719e84-5025-43c2-9a01-fefa2e4b13bd",
+      "section": "benefit",
+      "title": "Share Your Journey",
+      "body": "Talk about your failures, achievements, challenges and learnings.",
+      "items": [],
+      "sort_order": 2
+    },
+    {
+      "id": "b3ff1204-b900-438b-ba93-3a1d09eaffdc",
+      "section": "topic",
+      "title": "Skills & Opportunities",
+      "body": "",
+      "items": [
+        "Communication",
+        "Leadership",
+        "Networking",
+        "Personal branding",
+        "Financial awareness",
+        "Learning beyond academics"
+      ],
+      "sort_order": 6
+    },
+    {
+      "id": "4259d75d-d8b4-480e-bf5e-c6734980cdad",
+      "section": "faq",
+      "title": "Who can become a guest?",
+      "body": "Anyone with valuable knowledge, experience, expertise or a unique story that could help students.",
+      "items": [],
+      "sort_order": 2
+    },
+    {
+      "id": "03707927-a995-4cd0-a6c3-c4b0731aa5e2",
+      "section": "topic",
+      "title": "Career & Placements",
+      "body": "",
+      "items": [
+        "Career opportunities",
+        "Campus placements",
+        "Off-campus opportunities",
+        "Corporate experiences",
+        "Skills required for different careers",
+        "Career planning"
+      ],
+      "sort_order": 2
+    },
+    {
+      "id": "0a1ded09-625d-494a-92c7-3be800e68857",
+      "section": "benefit",
+      "title": "Reach a Student Audience",
+      "body": "Introduce your work, ideas and perspectives to students.",
+      "items": [],
+      "sort_order": 3
+    },
+    {
+      "id": "16e3863a-fe9b-4b96-a187-f5a3c9df5893",
+      "section": "faq",
+      "title": "Will the podcast be available on YouTube?",
+      "body": "Our previous episodes are available through our YouTube playlist. Publication arrangements for individual conversations will be discussed with guests.",
+      "items": [],
+      "sort_order": 9
+    },
+    {
+      "id": "8debd29f-28b7-4feb-aeb3-586b2a7ae12a",
+      "section": "guest_category",
+      "title": "Researchers and Technology Experts",
+      "body": "",
+      "items": [],
+      "sort_order": 6
+    }
+  ]
+}

@@ -15,11 +15,11 @@ export const Route = createFileRoute("/privacy")({
 const SECTIONS = [
   {
     title: "What we collect",
-    body: "When you apply to be a guest we collect your full name, your WhatsApp number and, if you choose to share it, what you do. We also record which link brought you to the website (for example WhatsApp, Instagram or LinkedIn) and the time you applied.",
+    body: "When you apply to be a guest we collect your full name, your email address, your WhatsApp number and, if you choose to share it, what you do. We also record which link brought you to the website (for example WhatsApp, Instagram or LinkedIn) and the time you applied.",
   },
   {
     title: "Why we collect it",
-    body: "We use these details only to contact you on WhatsApp about taking part in College Matters, as you agreed when you submitted the form.",
+    body: "We use these details to email you an application confirmation, notify our team and contact you on WhatsApp about taking part in College Matters, as you agreed when you submitted the form.",
   },
   {
     title: "Who can see it",

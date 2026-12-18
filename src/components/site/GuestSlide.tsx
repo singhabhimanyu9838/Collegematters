@@ -20,13 +20,14 @@ export function GuestSlide({
   const contact = splitParagraphs(settings.contact_information).flat();
 
   return (
-    <section id="apply" data-slide="5" className={`${slide} border-t border-border bg-background`}>
+    <section id="apply" data-slide="4" className={`${slide} border-t border-border bg-background`}>
+      <span id="guest" aria-hidden="true" className="absolute top-0" />
       <Glow />
       <div
         className={`${container} grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-16`}
       >
         <div>
-          <SlideLabel>05 / Guest application</SlideLabel>
+          <SlideLabel>04 / Guest application</SlideLabel>
           <Headline className="mt-5">
             <AccentLast text="Let’s have a conversation." />
           </Headline>

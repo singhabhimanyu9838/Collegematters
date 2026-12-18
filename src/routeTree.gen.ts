@@ -18,7 +18,6 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminContentRouteImport } from './routes/_authenticated/admin.content'
-import { Route as ApiPublicSiteAssetsSplatRouteImport } from './routes/api/public/site-assets/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -65,12 +64,6 @@ const AuthenticatedAdminContentRoute =
     path: '/content',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const ApiPublicSiteAssetsSplatRoute =
-  ApiPublicSiteAssetsSplatRouteImport.update({
-    id: '/api/public/site-assets/$',
-    path: '/api/public/site-assets/$',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -81,7 +74,6 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
-  '/api/public/site-assets/$': typeof ApiPublicSiteAssetsSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,7 +83,6 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
-  '/api/public/site-assets/$': typeof ApiPublicSiteAssetsSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,7 +95,6 @@ export interface FileRoutesById {
   '/admin/login': typeof AdminLoginRoute
   '/_authenticated/admin/content': typeof AuthenticatedAdminContentRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
-  '/api/public/site-assets/$': typeof ApiPublicSiteAssetsSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -117,7 +107,6 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/content'
     | '/admin/'
-    | '/api/public/site-assets/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -127,7 +116,6 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/content'
     | '/admin'
-    | '/api/public/site-assets/$'
   id:
     | '__root__'
     | '/'
@@ -139,7 +127,6 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/_authenticated/admin/content'
     | '/_authenticated/admin/'
-    | '/api/public/site-assets/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -149,7 +136,6 @@ export interface RootRouteChildren {
   GuestRoute: typeof GuestRoute
   PrivacyRoute: typeof PrivacyRoute
   AdminLoginRoute: typeof AdminLoginRoute
-  ApiPublicSiteAssetsSplatRoute: typeof ApiPublicSiteAssetsSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -217,13 +203,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminContentRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/api/public/site-assets/$': {
-      id: '/api/public/site-assets/$'
-      path: '/api/public/site-assets/$'
-      fullPath: '/api/public/site-assets/$'
-      preLoaderRoute: typeof ApiPublicSiteAssetsSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -258,18 +237,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuestRoute: GuestRoute,
   PrivacyRoute: PrivacyRoute,
   AdminLoginRoute: AdminLoginRoute,
-  ApiPublicSiteAssetsSplatRoute: ApiPublicSiteAssetsSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

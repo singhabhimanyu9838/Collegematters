@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function admin() { return request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'singhabhi983886@gmail.com' && request.auth.token.firebase.sign_in_provider == 'password'; }
+  match /website_settings/main {
+    allow read: if true;
+    allow write: if admin();
+  }
+  match /website_content/{id} {
+    allow read: if true;
+    allow write: if admin();
+  }
+  match /guest_applications/{id} {
+    allow read, delete: if admin();
+    allow update: if admin()
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['application_status'])
+      && request.resource.data.application_status in ['New','Contacted','Interested','Confirmed','Not Interested','Archived'];
+  }
+ }
+}

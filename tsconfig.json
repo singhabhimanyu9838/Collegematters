@@ -1,12 +1,13 @@
 {
+  "exclude": ["src/integrations/supabase"],
   "include": [
+    "functions/*.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
     "vite.config.ts",
     "vitest.config.ts",
     "eslint.config.js",
-    "oxlint.config.ts",
-    "drizzle.config.ts"
+    "oxlint.config.ts"
   ],
   "compilerOptions": {
     "target": "ES2022",

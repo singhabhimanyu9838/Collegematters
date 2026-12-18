@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { Check, Loader2 } from "lucide-react";
 
 import { guestApplicationSchema } from "@/lib/applications";
@@ -8,7 +7,7 @@ import { submitGuestApplication } from "@/lib/applications.functions";
 import { DEFAULT_COUNTRY, countryOptions, normalizePhone } from "@/lib/phone";
 
 type FieldErrors = Partial<
-  Record<"fullName" | "phone" | "profession" | "consent" | "form", string>
+  Record<"fullName" | "email" | "phone" | "profession" | "consent" | "form", string>
 >;
 
 const fieldClass =
@@ -24,7 +23,7 @@ function ErrorText({ id, message }: { id: string; message: string | undefined })
   );
 }
 
-function SuccessScreen({ onReset }: { onReset: () => void }) {
+function SuccessScreen({ onReset, notice }: { onReset: () => void; notice: string | undefined }) {
   return (
     <div role="status" className="py-6 text-center">
       <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -34,7 +33,7 @@ function SuccessScreen({ onReset }: { onReset: () => void }) {
         Thank you for your interest in College Matters!
       </h3>
       <p className="mx-auto mt-4 max-w-sm leading-relaxed text-muted-foreground">
-        Our team will connect with you on WhatsApp soon.
+        {notice ?? "Our team will connect with you on WhatsApp soon."}
       </p>
       <a
         href="#top"
@@ -52,10 +51,10 @@ export function GuestForm({ source, disabled = false }: { source: string; disabl
   const [countryNames, setCountryNames] = useState<Intl.DisplayNames | null>(null);
   const [fullName, setFullName] = useState("");
   const [countryIso, setCountryIso] = useState(DEFAULT_COUNTRY);
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [profession, setProfession] = useState("");
   const [consent, setConsent] = useState(false);
-  const [trap, setTrap] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [done, setDone] = useState(false);
 
@@ -64,7 +63,7 @@ export function GuestForm({ source, disabled = false }: { source: string; disabl
     setCountryNames(new Intl.DisplayNames(["en"], { type: "region" }));
   }, []);
 
-  const submit = useServerFn(submitGuestApplication);
+  const submit = submitGuestApplication;
   const mutation = useMutation({
     mutationFn: submit,
     onSuccess: (result) => {
@@ -87,12 +86,13 @@ export function GuestForm({ source, disabled = false }: { source: string; disabl
 
     const parsed = guestApplicationSchema.safeParse({
       fullName,
+      email,
       countryIso,
       phone,
       profession,
       consent,
       source,
-      trap,
+      trap: new FormData(event.currentTarget).get("extra_check") ?? "",
     });
     if (!parsed.success) {
       const next: FieldErrors = {};
@@ -100,6 +100,7 @@ export function GuestForm({ source, disabled = false }: { source: string; disabl
         const field = issue.path[0];
         if (
           field === "fullName" ||
+          field === "email" ||
           field === "phone" ||
           field === "profession" ||
           field === "consent"
@@ -125,6 +126,7 @@ export function GuestForm({ source, disabled = false }: { source: string; disabl
   function reset() {
     setDone(false);
     setFullName("");
+    setEmail("");
     setPhone("");
     setProfession("");
     setConsent(false);
@@ -134,7 +136,10 @@ export function GuestForm({ source, disabled = false }: { source: string; disabl
   return (
     <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
       {done ? (
-        <SuccessScreen onReset={reset} />
+        <SuccessScreen
+          onReset={reset}
+          notice={mutation.data?.ok ? mutation.data.notice : undefined}
+        />
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
           <div>
@@ -156,6 +161,25 @@ export function GuestForm({ source, disabled = false }: { source: string; disabl
             <ErrorText id="guest-name-error" message={errors.fullName} />
           </div>
 
+          <div>
+            <label htmlFor="guest-email" className={labelClass}>
+              Email for confirmation
+            </label>
+            <input
+              id="guest-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              required
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              aria-invalid={errors.email !== undefined}
+              aria-describedby="guest-email-error"
+              className={fieldClass}
+            />
+            <ErrorText id="guest-email-error" message={errors.email} />
+          </div>
           <div>
             <label htmlFor="guest-phone" className={labelClass}>
               WhatsApp number
@@ -211,19 +235,8 @@ export function GuestForm({ source, disabled = false }: { source: string; disabl
             <ErrorText id="guest-profession-error" message={errors.profession} />
           </div>
 
-          {/* Hidden from people; bots tend to fill it in. */}
-          <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
-            <label htmlFor="guest-company-site">Company website</label>
-            <input
-              id="guest-company-site"
-              name="company_site"
-              type="text"
-              tabIndex={-1}
-              autoComplete="off"
-              value={trap}
-              onChange={(event) => setTrap(event.target.value)}
-            />
-          </div>
+          {/* Keep this out of the browser?s contact autofill fields. */}
+          <input type="hidden" name="extra_check" defaultValue="" autoComplete="off" />
 
           <div>
             <label className="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground leading-relaxed">

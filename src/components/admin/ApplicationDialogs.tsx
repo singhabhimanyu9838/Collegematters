@@ -93,17 +93,28 @@ export function DetailsDialog({
 }) {
   const rows = [
     ["Full name", application.full_name],
+    ["Email", application.email ?? "-"],
     ["WhatsApp number", application.whatsapp_number],
-    ["Country code", application.country_code ?? "-"],
+    [
+      "Country code",
+      [application.country_iso, application.country_code].filter(Boolean).join(" ") || "-",
+    ],
     ["What they do", application.profession ?? "-"],
     ["Source", application.source ?? "direct"],
     ["Status", application.application_status],
     ["WhatsApp consent", application.whatsapp_consent ? "Given" : "Not given"],
     ["Submitted", formatDate(application.created_at)],
+    ["Admin email", application.owner_mail ?? "Not recorded"],
+    ["Guest email", application.guest_mail ?? "Not recorded"],
+    ["Email retry", application.mail_retry_at ? formatDate(application.mail_retry_at) : "-"],
+    [
+      "Bot flag",
+      application.bot_flagged == null ? "Not recorded" : application.bot_flagged ? "Yes" : "No",
+    ],
   ];
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent>
+      <DialogContent className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Application details</DialogTitle>
           <DialogDescription>Submitted through the guest application form.</DialogDescription>

@@ -49,7 +49,7 @@ export function Hero({ settings }: { settings: SiteSettings }) {
           <CtaLink href="#episodes" variant="outline">
             Explore episodes
           </CtaLink>
-          <CtaLink href="#guest">Become a guest</CtaLink>
+          <CtaLink href="#apply">Become a guest</CtaLink>
         </div>
       </div>
     </section>

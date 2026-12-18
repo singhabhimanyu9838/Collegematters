@@ -35,7 +35,7 @@ export function ApplicationsTable({
       <Table className="min-w-[1040px]">
         <TableHeader>
           <TableRow>
-            <TableHead>Full name</TableHead>
+            <TableHead>Guest</TableHead>
             <TableHead>WhatsApp number</TableHead>
             <TableHead>Profession</TableHead>
             <TableHead>Source</TableHead>
@@ -49,6 +49,12 @@ export function ApplicationsTable({
             <TableRow key={application.id}>
               <TableCell className="max-w-[200px] truncate font-medium">
                 {application.full_name}
+                <div
+                  className="truncate text-xs font-normal text-muted-foreground"
+                  title={application.email ?? undefined}
+                >
+                  {application.email ?? "No email recorded"}
+                </div>
               </TableCell>
               <TableCell className="whitespace-nowrap tabular-nums">
                 {application.whatsapp_number}

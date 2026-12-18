@@ -2,15 +2,16 @@ import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { auth } from "@/lib/firebase";
 
 // Admin area: signed in (parent gate) and holding the admin role. The database enforces
 // the same rule on every read and write, so this check only decides what to show.
 export const Route = createFileRoute("/_authenticated/admin")({
-  beforeLoad: async ({ context }) => {
-    const { data } = await supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-    return { isAdmin: data === true };
-  },
+  beforeLoad: () => ({
+    isAdmin:
+      auth.currentUser?.emailVerified === true &&
+      auth.currentUser.email === "singhabhi983886@gmail.com",
+  }),
   head: () => ({
     meta: [{ title: "Admin | College Matters" }, { name: "robots", content: "noindex" }],
   }),
@@ -28,7 +29,7 @@ function AdminLayout() {
   async function handleSignOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
-    await supabase.auth.signOut();
+    await auth.signOut();
     await navigate({ to: "/admin/login", replace: true });
   }
 

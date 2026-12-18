@@ -9,7 +9,6 @@ const SLIDES = [
   { href: "#top", label: "About" },
   { href: "#story", label: "Our Story" },
   { href: "#episodes", label: "Episodes" },
-  { href: "#guest", label: "Become a Guest" },
   { href: "#apply", label: "Apply" },
 ];
 const LINKS = SLIDES.slice(0, 3);
@@ -96,7 +95,7 @@ export function SiteNav({ settings }: { settings: SiteSettings }) {
               {counter}
             </span>
             <a
-              href="#guest"
+              href="#apply"
               className={`${guestButton} whitespace-nowrap px-4 py-2.5 text-[0.78125rem] sm:px-5 sm:text-[0.84375rem]`}
             >
               Become a Guest
@@ -125,7 +124,7 @@ export function SiteNav({ settings }: { settings: SiteSettings }) {
                     </a>
                   ))}
                   <a
-                    href="#guest"
+                    href="#apply"
                     onClick={() => setOpen(false)}
                     className={`${guestButton} mt-10 px-6 py-4 text-center`}
                   >

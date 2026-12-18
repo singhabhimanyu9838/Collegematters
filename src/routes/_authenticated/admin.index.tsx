@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
@@ -9,7 +9,9 @@ import { ApplicationsTable, selectClass } from "@/components/admin/ApplicationsT
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { supabase } from "@/integrations/supabase/client";
+import { doc, updateDoc, deleteDoc } from "firebase/firestore";
+import { useApplications } from "@/components/admin/useApplications";
+import { db } from "@/lib/firebase";
 import {
   APPLICATION_STATUSES,
   applicationsToCsv,
@@ -34,26 +36,9 @@ export const Route = createFileRoute("/_authenticated/admin/")({
   component: ApplicationsPage,
 });
 
-const PAGE = 1000;
-
-async function fetchApplications(): Promise<GuestApplication[]> {
-  const rows: GuestApplication[] = [];
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await supabase
-      .from("guest_applications")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .range(from, from + PAGE - 1);
-    if (error) throw new Error(error.message);
-    rows.push(...data);
-    if (data.length < PAGE) return rows;
-  }
-}
-
-const APPLICATIONS_KEY = ["admin", "applications"];
 const STAT_STATUSES = ["New", "Contacted", "Confirmed"];
 
-type Open = { kind: "view" | "contact" | "delete"; application: GuestApplication } | null;
+type Open = { kind: "view" | "contact" | "delete"; id: string } | null;
 
 async function copyNumber(application: GuestApplication) {
   try {
@@ -67,39 +52,25 @@ async function copyNumber(application: GuestApplication) {
 function ApplicationsPage() {
   const filters = Route.useSearch();
   const navigate = Route.useNavigate();
-  const queryClient = useQueryClient();
-  const [open, setOpen] = useState<Open>(null);
-
-  const {
-    data: applications = [],
-    isPending,
-    isError,
-  } = useQuery({
-    queryKey: APPLICATIONS_KEY,
-    queryFn: fetchApplications,
-  });
+  const [selection, setOpen] = useState<Open>(null);
+  const { applications, isPending, isError, cached } = useApplications();
+  const selected = applications.find((row) => row.id === selection?.id);
+  const open = selection && selected ? { kind: selection.kind, application: selected } : null;
 
   const updateStatus = useMutation({
     mutationFn: async ({ id, status }: { id: string; status: string }) => {
-      const { error } = await supabase
-        .from("guest_applications")
-        .update({ application_status: status })
-        .eq("id", id);
-      if (error) throw new Error(error.message);
+      await updateDoc(doc(db, "guest_applications", id), { application_status: status });
     },
     onSuccess: () => toast.success("Status updated"),
     onError: () => toast.error("Couldn't update the status"),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: APPLICATIONS_KEY }),
   });
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("guest_applications").delete().eq("id", id);
-      if (error) throw new Error(error.message);
+      await deleteDoc(doc(db, "guest_applications", id));
     },
     onSuccess: () => toast.success("Application deleted"),
     onError: () => toast.error("Couldn't delete the application"),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: APPLICATIONS_KEY }),
   });
 
   function setFilter(key: FilterKey, value: string) {
@@ -137,6 +108,11 @@ function ApplicationsPage() {
   return (
     <div className="space-y-8">
       <h1 className="font-display text-4xl">Guest applications</h1>
+      {cached && (
+        <p role="status" className="text-sm text-muted-foreground">
+          Waiting for Firestore. Showing cached records until connected.
+        </p>
+      )}
 
       <dl className="grid grid-cols-2 gap-px border border-border bg-border md:grid-cols-4">
         {stats.map((stat) => (
@@ -153,7 +129,7 @@ function ApplicationsPage() {
           <Input
             id="filter-q"
             type="search"
-            placeholder="Name, number or profession"
+            placeholder="Name, email, number or profession"
             value={filters.q ?? ""}
             onChange={(event) => setFilter("q", event.target.value)}
             className="bg-card"
@@ -245,9 +221,9 @@ function ApplicationsPage() {
           <ApplicationsTable
             applications={visible}
             actions={{
-              onView: (application) => setOpen({ kind: "view", application }),
-              onContact: (application) => setOpen({ kind: "contact", application }),
-              onDelete: (application) => setOpen({ kind: "delete", application }),
+              onView: (application) => setOpen({ kind: "view", id: application.id }),
+              onContact: (application) => setOpen({ kind: "contact", id: application.id }),
+              onDelete: (application) => setOpen({ kind: "delete", id: application.id }),
               onCopy: (application) => void copyNumber(application),
               onStatusChange: (application, status) =>
                 updateStatus.mutate({ id: application.id, status }),
@@ -260,7 +236,7 @@ function ApplicationsPage() {
         <DetailsDialog
           application={open.application}
           onClose={() => setOpen(null)}
-          onContact={() => setOpen({ kind: "contact", application: open.application })}
+          onContact={() => setOpen({ kind: "contact", id: open.application.id })}
         />
       )}
       {open?.kind === "contact" && (

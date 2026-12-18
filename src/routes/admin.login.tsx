@@ -1,14 +1,17 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { supabase } from "@/integrations/supabase/client";
-import { requestAdminAccount } from "@/lib/applications.functions";
+import { auth } from "@/lib/firebase";
+import {
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  sendEmailVerification,
+} from "firebase/auth";
 
 export const Route = createFileRoute("/admin/login")({
   head: () => ({
@@ -34,35 +37,49 @@ function AuthPage() {
 
   // Already signed in (or just back from the confirmation email): go to the dashboard.
   useEffect(() => {
-    void supabase.auth.getSession().then(({ data }) => {
-      if (data.session) void navigate({ to: "/admin", replace: true });
+    return auth.onAuthStateChanged((user) => {
+      if (user?.emailVerified) void navigate({ to: "/admin", replace: true });
     });
   }, [navigate]);
 
   const signIn = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-      if (error) throw error;
+      const { user } = await signInWithEmailAndPassword(auth, email.trim(), password);
+      if (!user.emailVerified) {
+        await sendEmailVerification(user);
+        await auth.signOut();
+        throw new Error("verify");
+      }
     },
     onSuccess: () => navigate({ to: "/admin", replace: true }),
-    onError: () => setMessage({ kind: "error", text: "That email and password didn't match." }),
+    onError: (error) =>
+      setMessage({
+        kind: "error",
+        text:
+          error.message === "verify"
+            ? "Verify your email and sign in again."
+            : "That email and password didn't match.",
+      }),
   });
 
-  const requestAccount = useServerFn(requestAdminAccount);
   const setup = useMutation({
-    mutationFn: () => requestAccount({ data: { email: email.trim(), password } }),
+    mutationFn: async () => {
+      const address = email.trim().toLowerCase();
+      if (address !== "singhabhi983886@gmail.com") return;
+      await sendPasswordResetEmail(auth, address);
+    },
     onSuccess: () => {
       setMode("signin");
       setPassword("");
       setMessage({
         kind: "info",
-        text: "If this email is approved for admin access, a confirmation link is on its way. Open it, then sign in here.",
+        text: "If this email is approved for admin access, a password reset link is on its way. Open it, then sign in here.",
       });
     },
     onError: () =>
       setMessage({
         kind: "error",
-        text: "Enter a valid email and a password of at least 8 characters.",
+        text: "Could not send a reset link. Check your email address and try again.",
       }),
   });
 
@@ -85,11 +102,11 @@ function AuthPage() {
         <p className="eyebrow mt-3 text-muted-foreground">Admin dashboard</p>
 
         <h1 className="mt-12 font-display text-4xl">
-          {mode === "signin" ? "Sign in" : "Set up your admin account"}
+          {mode === "signin" ? "Sign in" : "Reset your password"}
         </h1>
         {mode === "setup" && (
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Only email addresses approved for this website can create an account.
+            Use the link in your email to choose a password.
           </p>
         )}
 
@@ -107,20 +124,21 @@ function AuthPage() {
               className="h-11"
             />
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="auth-password">Password</Label>
-            <Input
-              id="auth-password"
-              type="password"
-              autoComplete={mode === "signin" ? "current-password" : "new-password"}
-              required
-              minLength={mode === "setup" ? 8 : undefined}
-              maxLength={72}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="h-11"
-            />
-          </div>
+          {mode === "signin" && (
+            <div className="space-y-2">
+              <Label htmlFor="auth-password">Password</Label>
+              <Input
+                id="auth-password"
+                type="password"
+                autoComplete="current-password"
+                required
+                maxLength={72}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className="h-11"
+              />
+            </div>
+          )}
 
           {message && (
             <p
@@ -135,7 +153,7 @@ function AuthPage() {
 
           <Button type="submit" disabled={pending} className="h-11 w-full">
             {pending && <Loader2 aria-hidden="true" className="animate-spin" />}
-            {mode === "signin" ? "Sign in" : "Create account"}
+            {mode === "signin" ? "Sign in" : "Continue"}
           </Button>
         </form>
 
@@ -147,7 +165,7 @@ function AuthPage() {
           }}
           className="mt-6 cursor-pointer text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
         >
-          {mode === "signin" ? "First time here? Set up your admin account" : "Back to sign in"}
+          {mode === "signin" ? "Reset your password" : "Back to sign in"}
         </button>
       </div>
     </div>
