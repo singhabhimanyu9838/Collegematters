@@ -37,3 +37,9 @@ functions/index.cjs
 .migration/
 functions/.secret*
 .env
+
+.vercel/
+*firebase-adminsdk*.json
+*.pem
+*.key
+college-matters-vercel.zip

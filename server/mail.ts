@@ -1,5 +1,5 @@
-import { createTransport } from "./smtp";
-import type { GuestApplicationInput } from "../src/lib/applications";
+import { createTransport } from "./smtp.js";
+import type { GuestApplicationInput } from "../src/lib/applications.js";
 
 const sender = "singhabhimanyu9838@gmail.com";
 const owner = "singhabhi983886@gmail.com";

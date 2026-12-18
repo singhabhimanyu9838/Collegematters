@@ -2,6 +2,8 @@
   "exclude": ["src/integrations/supabase"],
   "include": [
     "functions/*.ts",
+    "api/*.ts",
+    "server/*.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
     "vite.config.ts",

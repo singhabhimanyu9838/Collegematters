@@ -51,6 +51,12 @@ export async function getSiteContent() {
   }
 }
 export async function getEpisodes({ data }: { data: { playlistId: string } }) {
+  if (import.meta.env.MODE === "vercel") {
+    const response = await fetch("/api/college?playlistId=" + encodeURIComponent(data.playlistId));
+    if (!response.ok) return [];
+    const episodes: Episode[] = await response.json();
+    return episodes;
+  }
   return (await httpsCallable<typeof data, Episode[]>(functions, "getEpisodes")(data)).data;
 }
 export const siteContentQuery = queryOptions({

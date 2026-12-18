@@ -1,8 +1,8 @@
-import { getFirestore } from "../../functions/db";
-import { notifyApplication } from "../../functions/mail";
+import { getFirestore } from "../../server/db.js";
+import { notifyApplication } from "../../server/mail.js";
 
-import { normalizeSource, type GuestApplicationInput } from "./applications";
-import { normalizePhone } from "./phone";
+import { normalizeSource, type GuestApplicationInput } from "./applications.js";
+import { normalizePhone } from "./phone.js";
 
 export type SubmitResult =
   { ok: true; notice?: string } | { ok: false; field: "phone" | "form"; message: string };

@@ -1,4 +1,23 @@
-# College Matters on Firebase
+# College Matters on Vercel
+
+Deploy the repository root or extract the deployment ZIP into an empty folder and import that folder through Git. Keep index.html, api/, server/, src/, public/ and vercel.json together. The dist folder by itself does not include the backend.
+
+1. Import the project at https://vercel.com/new and leave Root Directory at the repository root. Use Node.js 22. The included vercel.json sets Vite, npm ci, npm run build:vercel and dist automatically.
+2. Add these three variables in Vercel before deploying. Use the production environment for live credentials.
+
+| Variable | Value |
+| --- | --- |
+| VITE_FIREBASE_API_KEY | Firebase public web API key from the local .env file |
+| FIREBASE_SERVICE_ACCOUNT_JSON | Full JSON for a dedicated college-matters service account with Firestore read and write access. Paste the JSON object as one value. |
+| SMTP_APP_PASSWORD | Gmail app password for singhabhimanyu9838@gmail.com |
+
+3. Deploy and test /, /guest, /admin/login and /admin/content. Add your deployment domain under Firebase Authentication authorized domains for email links. Verify a guest application appears in the dashboard and inspect both email statuses.
+
+The browser uses Firebase Authentication, Firestore and Storage. Keep the Firebase rules active. The logo uploader requires the configured Storage bucket. The same-origin /api/college function handles guest submissions and the YouTube feed. It does not require Firebase Cloud Functions. Keep the service account and app password out of source files and VITE_ variables. Gmail acceptance does not guarantee inbox placement.
+
+To deploy from an extracted ZIP with the Vercel CLI, run npx vercel link, configure the variables in the linked project, then run npx vercel --prod. For local Vercel testing use npx vercel dev with development credentials. Local npm run dev in the full repository uses the Firebase emulator workflow described below.
+
+## Alternative Firebase deployment from the full repository
 
 Use Node 22, npm and the Firebase CLI from the repository root. The Vite entry is index.html. Firebase Hosting serves the built dist directory with a fallback to dist/index.html for direct visits to /guest and /admin/login.
 

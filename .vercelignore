@@ -1,0 +1,15 @@
+.env*
+*.local
+*.log
+.migration/
+.firebase/
+functions/
+drizzle/
+src/integrations/supabase/
+node_modules/
+dist/
+.tanstack/
+*.pem
+*.key
+*firebase-adminsdk*.json
+college-matters-vercel.zip

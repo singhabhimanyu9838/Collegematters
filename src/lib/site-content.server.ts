@@ -1,4 +1,4 @@
-import type { Episode } from "./site-content";
+import type { Episode } from "./site-content.js";
 function decodeEntities(text: string): string {
   return text
     .replaceAll("&lt;", "<")

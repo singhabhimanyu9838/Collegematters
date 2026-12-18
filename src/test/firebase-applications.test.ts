@@ -10,8 +10,8 @@ const mocks = vi.hoisted(() => ({
   read: vi.fn(),
   where: vi.fn(),
 }));
-vi.mock("../../functions/smtp", () => ({ createTransport: () => ({ sendMail: mocks.send }) }));
-vi.mock("../../functions/db", () => ({
+vi.mock("../../server/smtp", () => ({ createTransport: () => ({ sendMail: mocks.send }) }));
+vi.mock("../../server/db", () => ({
   getFirestore: () => ({
     collection: () => ({
       where: mocks.where,
