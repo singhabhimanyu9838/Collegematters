@@ -36,3 +36,4 @@ dist-ssr
 functions/index.cjs
 .migration/
 functions/.secret*
+.env
